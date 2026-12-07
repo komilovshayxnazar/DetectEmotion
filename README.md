@@ -7,6 +7,7 @@ Cleaned facial-expression images for training an emotion classifier.
 ```
 Dataset/
 ├── angry/      angry_0001.jpg … angry_0159.jpg
+├── disgust/    disgust_0001.jpg … disgust_0429.jpg
 ├── fear/       fear_0001.jpg … fear_1188.jpg
 ├── sad/        sad_0001.jpg … sad_3641.jpg
 ├── surprise/   surprise_0001.jpg … surprise_3001.jpg
@@ -19,6 +20,7 @@ Files are numbered `<label>_NNNN.jpg`.
 | Label    | Images | Sources                                   |
 |----------|-------:|-------------------------------------------|
 | angry    |    159 | roboflow                                  |
+| disgust  |    429 | fer2013 (manually cleaned training images)|
 | fear     |  1,188 | fer2013 (849), emotion_detector (339)     |
 | sad      |  3,641 | fer2013                                   |
 | surprise |  3,001 | fer2013                                   |
@@ -60,3 +62,9 @@ In an existing clone without the images, run `git lfs pull`.
 Put new images in `Dataset/<label>/`, continue the numbering, and add a row to
 `metadata.csv`. `.gitattributes` already sends every `.jpg`, `.jpeg` and `.png`
 under `Dataset/` through Git LFS.
+
+## Tools
+
+`tools/review_disgust.py` builds contact sheets of `Dataset/disgust` in
+`review_outputs/` for manual review. It does not modify the images.
+Run it from the repo root.

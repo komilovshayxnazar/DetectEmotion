@@ -3,7 +3,7 @@ from pathlib import Path
 from PIL import Image, ImageDraw, ImageOps
 import math
 
-DATASET = Path("Dataset/disgust/fer2013/train")
+DATASET = Path("Dataset/disgust")
 OUTPUT = Path("review_outputs")
 OUTPUT.mkdir(exist_ok=True)
 
