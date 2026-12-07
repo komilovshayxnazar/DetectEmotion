@@ -6,7 +6,7 @@ Cleaned facial-expression images for training an emotion classifier.
 
 ```
 Dataset/
-├── angry/      angry_0001.jpg … angry_1423.jpg
+├── angry/      angry_0001.jpg … angry_1241.jpg
 ├── disgust/    disgust_0001.jpg … disgust_0429.jpg
 ├── fear/       fear_0001.jpg … fear_1188.jpg
 ├── happy/      happy_0001.jpg … happy_8792.jpg
@@ -21,7 +21,7 @@ Files are numbered `<label>_NNNN.jpg`.
 
 | Label    | Images | Sources                                   |
 |----------|-------:|-------------------------------------------|
-| angry    |  1,423 | roboflow (159), fer2013 + FER+ check (1,264) |
+| angry    |  1,241 | roboflow (159), fer2013 + FER+ check (1,082) |
 | disgust  |    429 | fer2013 (manually cleaned training images)|
 | fear     |  1,188 | fer2013 (849), emotion_detector (339)     |
 | happy    |  8,792 | fer2013 (train + test, auto-cleaned)      |
@@ -29,7 +29,7 @@ Files are numbered `<label>_NNNN.jpg`.
 | sad      |  3,641 | fer2013                                   |
 | surprise |  3,001 | fer2013                                   |
 
-**Angry** `angry_0160` … `angry_1423` come from the original FER2013 `fer2013.csv`
+**Angry** `angry_0160` … `angry_1241` come from the original FER2013 `fer2013.csv`
 (Kaggle `deadskull7/fer2013`), filtered with the
 [FER+](https://github.com/microsoft/FERPlus) labels (MIT license), where 10 annotators
 re-labelled every FER2013 image. An image was kept only when:
@@ -39,7 +39,10 @@ re-labelled every FER2013 image. An image was kept only when:
 - it is not already in the repo under any label (checked by pixel similarity);
 - it passed a visual check of all 1,308 candidates. 44 were dropped: drawings,
   cartoons and anime, heavy face paint or CGI creatures, very dark frames, and one
-  face that did not look angry.
+  face that did not look angry;
+- it is not a copy of another kept image. FER2013 holds the same photo several times,
+  sometimes slightly shifted or re-cropped; 181 such copies were dropped, plus one
+  image identical to `fear/fear_0356.jpg`.
 
 **Happy** and **Neutral** come from the Kaggle dataset
 [msambare/fer2013](https://www.kaggle.com/datasets/msambare/fer2013) (both `train/` and `test/`).
