@@ -6,7 +6,7 @@ Cleaned facial-expression images for training an emotion classifier.
 
 ```
 Dataset/
-├── angry/      angry_0001.jpg … angry_0159.jpg
+├── angry/      angry_0001.jpg … angry_1423.jpg
 ├── disgust/    disgust_0001.jpg … disgust_0429.jpg
 ├── fear/       fear_0001.jpg … fear_1188.jpg
 ├── happy/      happy_0001.jpg … happy_8792.jpg
@@ -21,13 +21,25 @@ Files are numbered `<label>_NNNN.jpg`.
 
 | Label    | Images | Sources                                   |
 |----------|-------:|-------------------------------------------|
-| angry    |    159 | roboflow                                  |
+| angry    |  1,423 | roboflow (159), fer2013 + FER+ check (1,264) |
 | disgust  |    429 | fer2013 (manually cleaned training images)|
 | fear     |  1,188 | fer2013 (849), emotion_detector (339)     |
 | happy    |  8,792 | fer2013 (train + test, auto-cleaned)      |
 | neutral  |  6,045 | fer2013 (train + test, auto-cleaned)      |
 | sad      |  3,641 | fer2013                                   |
 | surprise |  3,001 | fer2013                                   |
+
+**Angry** `angry_0160` … `angry_1423` come from the original FER2013 `fer2013.csv`
+(Kaggle `deadskull7/fer2013`), filtered with the
+[FER+](https://github.com/microsoft/FERPlus) labels (MIT license), where 10 annotators
+re-labelled every FER2013 image. An image was kept only when:
+
+- its original FER2013 label is angry, **and**
+- at least 7 of the 10 FER+ annotators chose "anger", and none marked it "not a face";
+- it is not already in the repo under any label (checked by pixel similarity);
+- it passed a visual check of all 1,308 candidates. 44 were dropped: drawings,
+  cartoons and anime, heavy face paint or CGI creatures, very dark frames, and one
+  face that did not look angry.
 
 **Happy** and **Neutral** come from the Kaggle dataset
 [msambare/fer2013](https://www.kaggle.com/datasets/msambare/fer2013) (both `train/` and `test/`).
@@ -46,7 +58,7 @@ They were cleaned automatically, not image by image:
 | `file`          | path under `Dataset/`, e.g. `fear/fear_0001.jpg`         |
 | `label`         | emotion label (same as the folder name)                  |
 | `source`        | `fer2013`, `roboflow` or `emotion_detector`              |
-| `original_path` | the file's path before the folders were reorganized; for happy/neutral, `kaggle:msambare/fer2013/<split>/<label>/<file>` |
+| `original_path` | the file's path before the folders were reorganized; for happy/neutral, `kaggle:msambare/fer2013/<split>/<label>/<file>`; for FER+-checked angry, the `fer2013.csv` row and the FER+ anger votes |
 
 ## Image format
 
