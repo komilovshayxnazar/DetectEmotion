@@ -9,8 +9,8 @@ Dataset/
 ├── angry/      angry_0001.jpg … angry_1241.jpg
 ├── disgust/    disgust_0001.jpg … disgust_0429.jpg
 ├── fear/       fear_0001.jpg … fear_1188.jpg
-├── happy/      happy_0001.jpg … happy_8792.jpg
-├── neutral/    neutral_0001.jpg … neutral_6045.jpg
+├── happy/      happy_0001.jpg … happy_8681.jpg
+├── neutral/    neutral_0001.jpg … neutral_5855.jpg
 ├── sad/        sad_0001.jpg … sad_3641.jpg
 ├── surprise/   surprise_0001.jpg … surprise_3001.jpg
 └── metadata.csv
@@ -24,8 +24,8 @@ Files are numbered `<label>_NNNN.jpg`.
 | angry    |  1,241 | roboflow (159), fer2013 + FER+ check (1,082) |
 | disgust  |    429 | fer2013 (manually cleaned training images)|
 | fear     |  1,188 | fer2013 (849), emotion_detector (339)     |
-| happy    |  8,792 | fer2013 (train + test, auto-cleaned)      |
-| neutral  |  6,045 | fer2013 (train + test, auto-cleaned)      |
+| happy    |  8,681 | fer2013 (train + test, auto-cleaned)      |
+| neutral  |  5,855 | fer2013 (train + test, auto-cleaned)      |
 | sad      |  3,641 | fer2013                                   |
 | surprise |  3,001 | fer2013                                   |
 
@@ -46,13 +46,18 @@ re-labelled every FER2013 image. An image was kept only when:
 
 **Happy** and **Neutral** come from the Kaggle dataset
 [msambare/fer2013](https://www.kaggle.com/datasets/msambare/fer2013) (both `train/` and `test/`).
-They were cleaned automatically, not image by image:
+They were not reviewed image by image, so some labels may still be wrong. Cleaning:
 
 - exact duplicates removed (189 happy, 141 neutral);
 - images found in both happy and neutral removed (1 each);
 - neutral images that already exist in another label removed (3);
 - non-face images removed after a visual check: blank frames and
-  "photo removed" placeholders (7 happy, 8 neutral).
+  "photo removed" placeholders (7 happy, 8 neutral);
+- copies of the same photo removed, including slightly shifted, re-cropped or
+  re-lit versions, found by pixel difference and normalized correlation, with
+  every uncertain pair checked by eye: 273 copies inside happy/neutral, plus 13 happy
+  images that are already in `surprise` and 15 neutral images already in `sad`
+  (those labels were cleaned by hand, so their copy is kept).
 
 ## metadata.csv
 
