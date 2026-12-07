@@ -7,7 +7,7 @@ Cleaned facial-expression images for training an emotion classifier.
 ```
 Dataset/
 ├── angry/      angry_0001.jpg … angry_1241.jpg
-├── disgust/    disgust_0001.jpg … disgust_0429.jpg
+├── disgust/    disgust_0001.jpg … disgust_0558.jpg
 ├── fear/       fear_0001.jpg … fear_1188.jpg
 ├── happy/      happy_0001.jpg … happy_8681.jpg
 ├── neutral/    neutral_0001.jpg … neutral_5855.jpg
@@ -22,7 +22,7 @@ Files are numbered `<label>_NNNN.jpg`.
 | Label    | Images | Sources                                   |
 |----------|-------:|-------------------------------------------|
 | angry    |  1,241 | roboflow (159), fer2013 + FER+ check (1,082) |
-| disgust  |    429 | fer2013 (manually cleaned training images)|
+| disgust  |    558 | fer2013 (429, manually cleaned), ExpW (129) |
 | fear     |  1,188 | fer2013 (849), emotion_detector (339)     |
 | happy    |  8,681 | fer2013 (train + test, auto-cleaned)      |
 | neutral  |  5,855 | fer2013 (train + test, auto-cleaned)      |
@@ -43,6 +43,26 @@ re-labelled every FER2013 image. An image was kept only when:
 - it is not a copy of another kept image. FER2013 holds the same photo several times,
   sometimes slightly shifted or re-cropped; 181 such copies were dropped, plus one
   image identical to `fear/fear_0356.jpg`.
+
+**Disgust** `disgust_0430` … `disgust_0558` come from
+[ExpW](https://mmlab.ie.cuhk.edu.hk/projects/socialrelation/index.html)
+(Expression in-the-Wild, Zhang et al.), whose `disgust` label is very noisy: most of
+its "disgust" faces look angry, frowning or neutral. A face was kept only when:
+
+- ExpW labels it disgust, the face box is at least 64 px on its short side and the
+  detector confidence is at least 20 (2,815 of 3,995 faces);
+- it is not a copy of another candidate or of any image already in the repo
+  (pixel difference and normalized correlation, uncertain pairs checked by eye);
+  100 dropped, including copies of `angry_0312`, `angry_0648` and `fear_0814`;
+- it shows a clear disgust expression on visual review of all 2,715 remaining
+  faces: wrinkled nose, raised upper lip, tongue out in a "yuck" face, or a hand
+  pinching or covering the nose. Only 129 passed.
+
+Faces were cropped as a square around the ExpW box with a 10% margin, converted to
+grayscale and resized to 48×48, the same format as FER2013. ExpW states no license;
+its authors ask that research using it cite:
+Zhang, Luo, Loy, Tang, *From Facial Expression Recognition to Interpersonal Relation
+Prediction*, IJCV 2018.
 
 **Happy** and **Neutral** come from the Kaggle dataset
 [msambare/fer2013](https://www.kaggle.com/datasets/msambare/fer2013) (both `train/` and `test/`).
@@ -65,12 +85,12 @@ They were not reviewed image by image, so some labels may still be wrong. Cleani
 |-----------------|----------------------------------------------------------|
 | `file`          | path under `Dataset/`, e.g. `fear/fear_0001.jpg`         |
 | `label`         | emotion label (same as the folder name)                  |
-| `source`        | `fer2013`, `roboflow` or `emotion_detector`              |
-| `original_path` | the file's path before the folders were reorganized; for happy/neutral, `kaggle:msambare/fer2013/<split>/<label>/<file>`; for FER+-checked angry, the `fer2013.csv` row and the FER+ anger votes |
+| `source`        | `fer2013`, `roboflow`, `emotion_detector` or `expw`              |
+| `original_path` | the file's path before the folders were reorganized; for happy/neutral, `kaggle:msambare/fer2013/<split>/<label>/<file>`; for FER+-checked angry, the `fer2013.csv` row and the FER+ anger votes; for ExpW, the source image, face id and face box |
 
 ## Image format
 
-- `fer2013` images are 48×48 grayscale.
+- `fer2013` and `expw` images are 48×48 grayscale.
 - `roboflow` and `emotion_detector` images are larger and in color.
 
 The training notebook converts every image to grayscale and resizes it to one size,
