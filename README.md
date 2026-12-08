@@ -8,7 +8,7 @@ Cleaned facial-expression images for training an emotion classifier.
 Dataset/
 ├── angry/      angry_0001.jpg … angry_1241.jpg
 ├── disgust/    disgust_0001.jpg … disgust_0564.jpg
-├── fear/       fear_0001.jpg … fear_1247.jpg
+├── fear/       fear_0001.jpg … fear_1539.jpg
 ├── happy/      happy_0001.jpg … happy_8681.jpg
 ├── neutral/    neutral_0001.jpg … neutral_5855.jpg
 ├── sad/        sad_0001.jpg … sad_3641.jpg
@@ -23,7 +23,7 @@ Files are numbered `<label>_NNNN.jpg`.
 |----------|-------:|-------------------------------------------|
 | angry    |  1,241 | roboflow (159), fer2013 + FER+ check (1,082) |
 | disgust  |    564 | fer2013 (429, manually cleaned), ExpW (129), fer2013 + FER+ check (6) |
-| fear     |  1,247 | fer2013 (849), emotion_detector (339), fer2013 + FER+ check (59) |
+| fear     |  1,539 | fer2013 (849), emotion_detector (339), fer2013 + FER+ check (59), ExpW (292) |
 | happy    |  8,681 | fer2013 (train + test, auto-cleaned)      |
 | neutral  |  5,855 | fer2013 (train + test, auto-cleaned)      |
 | sad      |  3,641 | fer2013                                   |
@@ -79,6 +79,21 @@ and 17 disgust candidates; all were checked by eye:
 52 of the 59 fear images are labelled fear in FER2013 itself, 7 are labelled sad or
 angry there; the 6 disgust images are labelled disgust (3) or angry (3) in FER2013.
 `metadata.csv` gives the FER2013 row, its original label and the FER+ vote count.
+
+**Fear** `fear_1248` … `fear_1539` come from ExpW, cropped the same way as the ExpW
+disgust faces above. ExpW's `fear` label is noisy too: many of its "fear" faces are
+screaming in anger, crying or merely surprised. A face was kept only when:
+
+- ExpW labels it fear, the face box is at least 64 px on its short side and the
+  detector confidence is at least 20 (835 of 1,088 faces);
+- it shows a clear fear expression on visual review of all 835 faces: wide-open eyes
+  with raised brows together with a stretched or open mouth, often with hands at the
+  mouth, cheeks or head. Angry or crying screams, plain surprise (an open "O" mouth
+  without tension), drawings, CGI creatures, profiles and very dark or blurred faces
+  were dropped. 297 passed;
+- it is not a copy of another kept face or of any image already in the repo (pixel
+  difference and normalized correlation, uncertain pairs checked by eye): 5 dropped,
+  including a copy of `fear_0638` / `fear_1012`.
 
 **Happy** and **Neutral** come from the Kaggle dataset
 [msambare/fer2013](https://www.kaggle.com/datasets/msambare/fer2013) (both `train/` and `test/`).
