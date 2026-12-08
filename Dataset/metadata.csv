@@ -1798,6 +1798,12 @@ disgust/disgust_0555.jpg,disgust,expw,expw:origin/surprised_expression_537.jpg f
 disgust/disgust_0556.jpg,disgust,expw,expw:origin/astound_woman_527.jpg face 0 box top=47 left=202 right=282 bottom=127
 disgust/disgust_0557.jpg,disgust,expw,expw:origin/awe_boy_588.jpg face 0 box top=27 left=94 right=256 bottom=189
 disgust/disgust_0558.jpg,disgust,expw,expw:origin/horrified_African_87.jpg face 3 box top=53 left=195 right=275 bottom=133
+disgust/disgust_0559.jpg,disgust,fer2013,kaggle:deadskull7/fer2013/fer2013.csv row 26577 (Training); FER2013 label angry; FER+ disgust votes 6/10
+disgust/disgust_0560.jpg,disgust,fer2013,kaggle:deadskull7/fer2013/fer2013.csv row 30028 (PublicTest); FER2013 label angry; FER+ disgust votes 8/10
+disgust/disgust_0561.jpg,disgust,fer2013,kaggle:deadskull7/fer2013/fer2013.csv row 31195 (PublicTest); FER2013 label angry; FER+ disgust votes 6/10
+disgust/disgust_0562.jpg,disgust,fer2013,kaggle:deadskull7/fer2013/fer2013.csv row 31196 (PublicTest); FER2013 label disgust; FER+ disgust votes 6/10
+disgust/disgust_0563.jpg,disgust,fer2013,kaggle:deadskull7/fer2013/fer2013.csv row 32056 (PublicTest); FER2013 label disgust; FER+ disgust votes 7/10
+disgust/disgust_0564.jpg,disgust,fer2013,kaggle:deadskull7/fer2013/fer2013.csv row 34947 (PrivateTest); FER2013 label disgust; FER+ disgust votes 6/10
 fear/fear_0001.jpg,fear,emotion_detector,fearful/emotion_detector/d1_test_31_jpg_f8ed51_11.jpg
 fear/fear_0002.jpg,fear,emotion_detector,fearful/emotion_detector/d1_test_33_jpg_bc65fa_10.jpg
 fear/fear_0003.jpg,fear,emotion_detector,fearful/emotion_detector/d1_test_33_jpg_bc65fa_14.jpg
@@ -2986,6 +2992,65 @@ fear/fear_1185.jpg,fear,fer2013,fearful/fer2013/fer_train_Training_99902365.jpg
 fear/fear_1186.jpg,fear,fer2013,fearful/fer2013/fer_train_Training_99943180.jpg
 fear/fear_1187.jpg,fear,fer2013,fearful/fer2013/fer_train_Training_99950628.jpg
 fear/fear_1188.jpg,fear,fer2013,fearful/fer2013/fer_train_Training_99979665.jpg
+fear/fear_1189.jpg,fear,fer2013,kaggle:deadskull7/fer2013/fer2013.csv row 744 (Training); FER2013 label fear; FER+ fear votes 7/10
+fear/fear_1190.jpg,fear,fer2013,kaggle:deadskull7/fer2013/fer2013.csv row 2641 (Training); FER2013 label fear; FER+ fear votes 7/10
+fear/fear_1191.jpg,fear,fer2013,kaggle:deadskull7/fer2013/fer2013.csv row 4293 (Training); FER2013 label fear; FER+ fear votes 8/10
+fear/fear_1192.jpg,fear,fer2013,kaggle:deadskull7/fer2013/fer2013.csv row 4471 (Training); FER2013 label fear; FER+ fear votes 7/10
+fear/fear_1193.jpg,fear,fer2013,kaggle:deadskull7/fer2013/fer2013.csv row 5532 (Training); FER2013 label fear; FER+ fear votes 7/10
+fear/fear_1194.jpg,fear,fer2013,kaggle:deadskull7/fer2013/fer2013.csv row 6566 (Training); FER2013 label angry; FER+ fear votes 7/10
+fear/fear_1195.jpg,fear,fer2013,kaggle:deadskull7/fer2013/fer2013.csv row 7365 (Training); FER2013 label fear; FER+ fear votes 7/10
+fear/fear_1196.jpg,fear,fer2013,kaggle:deadskull7/fer2013/fer2013.csv row 7951 (Training); FER2013 label fear; FER+ fear votes 9/10
+fear/fear_1197.jpg,fear,fer2013,kaggle:deadskull7/fer2013/fer2013.csv row 9316 (Training); FER2013 label fear; FER+ fear votes 8/10
+fear/fear_1198.jpg,fear,fer2013,kaggle:deadskull7/fer2013/fer2013.csv row 9329 (Training); FER2013 label fear; FER+ fear votes 7/10
+fear/fear_1199.jpg,fear,fer2013,kaggle:deadskull7/fer2013/fer2013.csv row 9577 (Training); FER2013 label fear; FER+ fear votes 8/10
+fear/fear_1200.jpg,fear,fer2013,kaggle:deadskull7/fer2013/fer2013.csv row 10591 (Training); FER2013 label fear; FER+ fear votes 7/10
+fear/fear_1201.jpg,fear,fer2013,kaggle:deadskull7/fer2013/fer2013.csv row 11243 (Training); FER2013 label fear; FER+ fear votes 7/10
+fear/fear_1202.jpg,fear,fer2013,kaggle:deadskull7/fer2013/fer2013.csv row 12210 (Training); FER2013 label fear; FER+ fear votes 7/10
+fear/fear_1203.jpg,fear,fer2013,kaggle:deadskull7/fer2013/fer2013.csv row 12979 (Training); FER2013 label fear; FER+ fear votes 7/10
+fear/fear_1204.jpg,fear,fer2013,kaggle:deadskull7/fer2013/fer2013.csv row 13326 (Training); FER2013 label fear; FER+ fear votes 9/10
+fear/fear_1205.jpg,fear,fer2013,kaggle:deadskull7/fer2013/fer2013.csv row 13352 (Training); FER2013 label angry; FER+ fear votes 7/10
+fear/fear_1206.jpg,fear,fer2013,kaggle:deadskull7/fer2013/fer2013.csv row 13438 (Training); FER2013 label fear; FER+ fear votes 8/10
+fear/fear_1207.jpg,fear,fer2013,kaggle:deadskull7/fer2013/fer2013.csv row 14225 (Training); FER2013 label fear; FER+ fear votes 7/10
+fear/fear_1208.jpg,fear,fer2013,kaggle:deadskull7/fer2013/fer2013.csv row 14617 (Training); FER2013 label fear; FER+ fear votes 9/10
+fear/fear_1209.jpg,fear,fer2013,kaggle:deadskull7/fer2013/fer2013.csv row 14752 (Training); FER2013 label angry; FER+ fear votes 7/10
+fear/fear_1210.jpg,fear,fer2013,kaggle:deadskull7/fer2013/fer2013.csv row 14772 (Training); FER2013 label fear; FER+ fear votes 7/10
+fear/fear_1211.jpg,fear,fer2013,kaggle:deadskull7/fer2013/fer2013.csv row 14848 (Training); FER2013 label fear; FER+ fear votes 8/10
+fear/fear_1212.jpg,fear,fer2013,kaggle:deadskull7/fer2013/fer2013.csv row 14984 (Training); FER2013 label fear; FER+ fear votes 7/10
+fear/fear_1213.jpg,fear,fer2013,kaggle:deadskull7/fer2013/fer2013.csv row 15001 (Training); FER2013 label fear; FER+ fear votes 8/10
+fear/fear_1214.jpg,fear,fer2013,kaggle:deadskull7/fer2013/fer2013.csv row 17358 (Training); FER2013 label fear; FER+ fear votes 7/10
+fear/fear_1215.jpg,fear,fer2013,kaggle:deadskull7/fer2013/fer2013.csv row 17850 (Training); FER2013 label fear; FER+ fear votes 8/10
+fear/fear_1216.jpg,fear,fer2013,kaggle:deadskull7/fer2013/fer2013.csv row 18091 (Training); FER2013 label fear; FER+ fear votes 8/10
+fear/fear_1217.jpg,fear,fer2013,kaggle:deadskull7/fer2013/fer2013.csv row 18908 (Training); FER2013 label fear; FER+ fear votes 7/10
+fear/fear_1218.jpg,fear,fer2013,kaggle:deadskull7/fer2013/fer2013.csv row 19134 (Training); FER2013 label fear; FER+ fear votes 7/10
+fear/fear_1219.jpg,fear,fer2013,kaggle:deadskull7/fer2013/fer2013.csv row 20545 (Training); FER2013 label fear; FER+ fear votes 7/10
+fear/fear_1220.jpg,fear,fer2013,kaggle:deadskull7/fer2013/fer2013.csv row 20725 (Training); FER2013 label fear; FER+ fear votes 7/10
+fear/fear_1221.jpg,fear,fer2013,kaggle:deadskull7/fer2013/fer2013.csv row 20954 (Training); FER2013 label fear; FER+ fear votes 7/10
+fear/fear_1222.jpg,fear,fer2013,kaggle:deadskull7/fer2013/fer2013.csv row 21485 (Training); FER2013 label fear; FER+ fear votes 8/10
+fear/fear_1223.jpg,fear,fer2013,kaggle:deadskull7/fer2013/fer2013.csv row 21569 (Training); FER2013 label fear; FER+ fear votes 9/10
+fear/fear_1224.jpg,fear,fer2013,kaggle:deadskull7/fer2013/fer2013.csv row 21620 (Training); FER2013 label fear; FER+ fear votes 7/10
+fear/fear_1225.jpg,fear,fer2013,kaggle:deadskull7/fer2013/fer2013.csv row 23077 (Training); FER2013 label fear; FER+ fear votes 9/10
+fear/fear_1226.jpg,fear,fer2013,kaggle:deadskull7/fer2013/fer2013.csv row 24056 (Training); FER2013 label fear; FER+ fear votes 8/10
+fear/fear_1227.jpg,fear,fer2013,kaggle:deadskull7/fer2013/fer2013.csv row 24427 (Training); FER2013 label fear; FER+ fear votes 7/10
+fear/fear_1228.jpg,fear,fer2013,kaggle:deadskull7/fer2013/fer2013.csv row 24482 (Training); FER2013 label fear; FER+ fear votes 7/10
+fear/fear_1229.jpg,fear,fer2013,kaggle:deadskull7/fer2013/fer2013.csv row 24533 (Training); FER2013 label fear; FER+ fear votes 7/10
+fear/fear_1230.jpg,fear,fer2013,kaggle:deadskull7/fer2013/fer2013.csv row 24669 (Training); FER2013 label fear; FER+ fear votes 9/10
+fear/fear_1231.jpg,fear,fer2013,kaggle:deadskull7/fer2013/fer2013.csv row 25710 (Training); FER2013 label fear; FER+ fear votes 9/10
+fear/fear_1232.jpg,fear,fer2013,kaggle:deadskull7/fer2013/fer2013.csv row 25877 (Training); FER2013 label fear; FER+ fear votes 8/10
+fear/fear_1233.jpg,fear,fer2013,kaggle:deadskull7/fer2013/fer2013.csv row 26333 (Training); FER2013 label fear; FER+ fear votes 7/10
+fear/fear_1234.jpg,fear,fer2013,kaggle:deadskull7/fer2013/fer2013.csv row 27205 (Training); FER2013 label fear; FER+ fear votes 10/10
+fear/fear_1235.jpg,fear,fer2013,kaggle:deadskull7/fer2013/fer2013.csv row 27871 (Training); FER2013 label fear; FER+ fear votes 7/10
+fear/fear_1236.jpg,fear,fer2013,kaggle:deadskull7/fer2013/fer2013.csv row 29531 (PublicTest); FER2013 label sad; FER+ fear votes 7/10
+fear/fear_1237.jpg,fear,fer2013,kaggle:deadskull7/fer2013/fer2013.csv row 29635 (PublicTest); FER2013 label sad; FER+ fear votes 9/10
+fear/fear_1238.jpg,fear,fer2013,kaggle:deadskull7/fer2013/fer2013.csv row 29733 (PublicTest); FER2013 label fear; FER+ fear votes 8/10
+fear/fear_1239.jpg,fear,fer2013,kaggle:deadskull7/fer2013/fer2013.csv row 30237 (PublicTest); FER2013 label fear; FER+ fear votes 8/10
+fear/fear_1240.jpg,fear,fer2013,kaggle:deadskull7/fer2013/fer2013.csv row 30244 (PublicTest); FER2013 label fear; FER+ fear votes 8/10
+fear/fear_1241.jpg,fear,fer2013,kaggle:deadskull7/fer2013/fer2013.csv row 31142 (PublicTest); FER2013 label angry; FER+ fear votes 8/10
+fear/fear_1242.jpg,fear,fer2013,kaggle:deadskull7/fer2013/fer2013.csv row 31418 (PublicTest); FER2013 label fear; FER+ fear votes 7/10
+fear/fear_1243.jpg,fear,fer2013,kaggle:deadskull7/fer2013/fer2013.csv row 31475 (PublicTest); FER2013 label fear; FER+ fear votes 7/10
+fear/fear_1244.jpg,fear,fer2013,kaggle:deadskull7/fer2013/fer2013.csv row 32130 (PublicTest); FER2013 label fear; FER+ fear votes 7/10
+fear/fear_1245.jpg,fear,fer2013,kaggle:deadskull7/fer2013/fer2013.csv row 32353 (PrivateTest); FER2013 label sad; FER+ fear votes 7/10
+fear/fear_1246.jpg,fear,fer2013,kaggle:deadskull7/fer2013/fer2013.csv row 33474 (PrivateTest); FER2013 label fear; FER+ fear votes 7/10
+fear/fear_1247.jpg,fear,fer2013,kaggle:deadskull7/fer2013/fer2013.csv row 35330 (PrivateTest); FER2013 label fear; FER+ fear votes 7/10
 happy/happy_0001.jpg,happy,fer2013,kaggle:msambare/fer2013/train/happy/Training_10019449.jpg
 happy/happy_0002.jpg,happy,fer2013,kaggle:msambare/fer2013/train/happy/Training_10046809.jpg
 happy/happy_0003.jpg,happy,fer2013,kaggle:msambare/fer2013/train/happy/Training_10066226.jpg

@@ -7,8 +7,8 @@ Cleaned facial-expression images for training an emotion classifier.
 ```
 Dataset/
 ├── angry/      angry_0001.jpg … angry_1241.jpg
-├── disgust/    disgust_0001.jpg … disgust_0558.jpg
-├── fear/       fear_0001.jpg … fear_1188.jpg
+├── disgust/    disgust_0001.jpg … disgust_0564.jpg
+├── fear/       fear_0001.jpg … fear_1247.jpg
 ├── happy/      happy_0001.jpg … happy_8681.jpg
 ├── neutral/    neutral_0001.jpg … neutral_5855.jpg
 ├── sad/        sad_0001.jpg … sad_3641.jpg
@@ -22,8 +22,8 @@ Files are numbered `<label>_NNNN.jpg`.
 | Label    | Images | Sources                                   |
 |----------|-------:|-------------------------------------------|
 | angry    |  1,241 | roboflow (159), fer2013 + FER+ check (1,082) |
-| disgust  |    558 | fer2013 (429, manually cleaned), ExpW (129) |
-| fear     |  1,188 | fer2013 (849), emotion_detector (339)     |
+| disgust  |    564 | fer2013 (429, manually cleaned), ExpW (129), fer2013 + FER+ check (6) |
+| fear     |  1,247 | fer2013 (849), emotion_detector (339), fer2013 + FER+ check (59) |
 | happy    |  8,681 | fer2013 (train + test, auto-cleaned)      |
 | neutral  |  5,855 | fer2013 (train + test, auto-cleaned)      |
 | sad      |  3,641 | fer2013                                   |
@@ -63,6 +63,22 @@ grayscale and resized to 48×48, the same format as FER2013. ExpW states no lice
 its authors ask that research using it cite:
 Zhang, Luo, Loy, Tang, *From Facial Expression Recognition to Interpersonal Relation
 Prediction*, IJCV 2018.
+
+**Fear** `fear_1189` … `fear_1247` and **disgust** `disgust_0559` … `disgust_0564` come
+from the same FER2013 `fer2013.csv` and FER+ labels as the angry images above. An image
+was a candidate when at least 7 of 10 FER+ annotators chose "fear" (at least 6 for
+"disgust", which is rarer), none marked it "not a face", and it is not already in the
+repo under any label (pixel difference and normalized correlation). That left 79 fear
+and 17 disgust candidates; all were checked by eye:
+
+- fear: 20 dropped. 14 were copies of a repo image or of another candidate (re-cropped
+  or shifted), 4 were drawings or cartoons, 1 showed only half a face, 1 was too dark;
+- disgust: only faces with a clear disgust expression (wrinkled nose, raised upper lip)
+  were kept. 4 copies and 7 faces that only frown or pout were dropped.
+
+52 of the 59 fear images are labelled fear in FER2013 itself, 7 are labelled sad or
+angry there; the 6 disgust images are labelled disgust (3) or angry (3) in FER2013.
+`metadata.csv` gives the FER2013 row, its original label and the FER+ vote count.
 
 **Happy** and **Neutral** come from the Kaggle dataset
 [msambare/fer2013](https://www.kaggle.com/datasets/msambare/fer2013) (both `train/` and `test/`).
