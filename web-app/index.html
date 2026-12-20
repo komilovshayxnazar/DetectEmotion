@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Detect Emotion</title>
+  <link rel="stylesheet" href="style.css" />
+  <!-- WebGPU + WebAssembly build: the model runs on the GPU when available, otherwise on the CPU -->
+  <script src="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.1/dist/ort.webgpu.min.js" crossorigin="anonymous"></script>
+</head>
+<body>
+  <main class="container">
+    <h1>Detect Emotion</h1>
+    <p class="subtitle">Upload a photo or a video, paste a YouTube link, or turn on the camera: for videos and the camera the emotion is detected live, frame by frame. The model runs in your browser; images are never sent to a server.</p>
+
+    <section class="controls">
+      <label class="btn">
+        Upload photo
+        <input id="fileInput" type="file" accept="image/*" hidden />
+      </label>
+      <label class="btn">
+        Upload video
+        <input id="videoInput" type="file" accept="video/*" hidden />
+      </label>
+      <button id="stopVideoBtn" class="btn" type="button" hidden>Close video</button>
+      <button id="camBtn" class="btn" type="button">Turn on camera (live)</button>
+      <button id="snapBtn" class="btn primary" type="button" hidden>Analyze this frame</button>
+      <button id="gameBtn" class="btn" type="button" hidden>🎮 Play: mimic the emotion</button>
+      <select id="modelSel" class="btn" aria-label="Model">
+        <option value="v6">DetectEmotion V6 (ConvNeXt ensemble)</option>
+        <option value="emotiefflib">EmotiEffLib</option>
+      </select>
+    </section>
+
+    <form id="ytForm" class="yt-form">
+      <input id="ytUrl" type="url" inputmode="url" placeholder="Paste a YouTube link (watch, youtu.be or shorts)" aria-label="YouTube link" required />
+      <button class="btn" type="submit">Analyze YouTube video</button>
+    </form>
+
+    <section id="game" class="game" hidden>
+      <div class="game-target" id="gameTarget"></div>
+      <div class="game-info" id="gameInfo"></div>
+      <div class="game-meter" title="time left"><div id="gameBar" class="game-bar"></div></div>
+      <div class="game-meter hold" title="hold the expression"><div id="gameHold" class="game-bar"></div></div>
+      <div id="gameFlash" class="game-flash"></div>
+    </section>
+
+    <section class="stage">
+      <div id="ytWrap" hidden>
+        <div id="ytCrop" class="yt-crop">
+          <div id="ytFrameHost"></div>
+          <canvas id="ytOverlay"></canvas>
+        </div>
+      </div>
+      <div id="liveWrap" class="live-wrap" hidden>
+        <video id="video" autoplay playsinline muted></video>
+        <canvas id="overlay"></canvas>
+      </div>
+      <canvas id="preview"></canvas>
+      <p id="status" class="status">Loading the model...</p>
+    </section>
+
+    <section class="result" id="result" hidden>
+      <h2 id="topLabel"></h2>
+      <div class="result-grid">
+        <ul id="bars" class="bars"></ul>
+        <figure class="mood">
+          <canvas id="mood" width="240" height="240"></canvas>
+          <figcaption>Mood map (valence / arousal)</figcaption>
+        </figure>
+      </div>
+      <div id="liveExtras" hidden>
+        <h3>Last 30 seconds</h3>
+        <canvas id="timeline" width="640" height="90"></canvas>
+      </div>
+    </section>
+
+    <section class="result" id="summary" hidden></section>
+  </main>
+
+  <script src="creative.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

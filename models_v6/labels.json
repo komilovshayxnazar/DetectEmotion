@@ -1,0 +1,45 @@
+{
+  "classes": [
+    "angry",
+    "disgust",
+    "fear",
+    "happy",
+    "neutral",
+    "sad",
+    "surprise"
+  ],
+  "img_size": 112,
+  "mean": [
+    0.5,
+    0.5,
+    0.5
+  ],
+  "std": [
+    0.5,
+    0.5,
+    0.5
+  ],
+  "grayscale": true,
+  "models": [
+    "convnext_tiny",
+    "convnext_tiny",
+    "convnext_small"
+  ],
+  "model_tags": [
+    "convnext_tiny",
+    "convnext_tiny_s7",
+    "convnext_small"
+  ],
+  "bias": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "output": "log-probabilities; TTA, model averaging and class bias (zero if USE_BIAS is False) are inside the model",
+  "test_acc": 0.8474080267558528,
+  "test_macro_f1": 0.8039644624258955
+}

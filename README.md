@@ -150,3 +150,87 @@ under `Dataset/` through Git LFS.
 `tools/review_disgust.py` builds contact sheets of `Dataset/disgust` in
 `review_outputs/` for manual review. It does not modify the images.
 Run it from the repo root.
+
+# Detect Emotion — FastAPI + React
+
+The React app sends the image to FastAPI, which detects the largest face (YuNet)
+and runs the emotion model (onnxruntime). The result comes back with the face box and the probability of each
+of the 7 classes (angry, disgust, fear, happy, neutral, sad, surprise).
+
+```
+backend/            FastAPI app
+  app/main.py       API routes (/api/health, /api/models, /api/predict) and serving of frontend/dist
+  app/inference.py  face detection + preprocessing (same as the notebook) + ONNX inference
+frontend/           React (Vite) app: upload / drag-and-drop, camera snapshot and live mode
+models_v6/          V6 ConvNeXt ensemble from the notebook (emotion_model.onnx + labels.json)
+web-app/models/     YuNet face detector and the EmotiEffLib model (used by the backend too)
+```
+
+## Models
+
+| key           | model                         | wild_test (36 internet photos) |
+|---------------|-------------------------------|--------------------------------|
+| `emotiefflib` | EmotiEffLib enet_b2_7 (default) | 28/36                        |
+| `v6`          | notebook ConvNeXt ensemble    | 17/36 (test set acc 84.7%)     |
+
+Pick one in the UI's dropdown. Set the server default with `DEFAULT_MODEL=v6`.
+
+## Run (development)
+
+Backend (Python 3.10–3.13):
+
+```bash
+cd backend
+python3 -m venv .venv
+.venv/bin/pip install -r requirements.txt
+.venv/bin/uvicorn app.main:app --reload --port 8000
+```
+
+Frontend (in another terminal):
+
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+Open http://localhost:5173. Vite forwards `/api` to the backend on port 8000. API docs: http://localhost:8000/docs
+
+## Run (one process)
+
+```bash
+cd frontend && npm run build
+cd ../backend && .venv/bin/uvicorn app.main:app --host 0.0.0.0 --port 8000
+```
+
+FastAPI serves `frontend/dist` at http://localhost:8000. The camera needs `localhost` or HTTPS.
+
+## API
+
+`POST /api/predict` — multipart form: `file` (image, max 10 MB), `model` (optional, `emotiefflib` or `v6`).
+
+```json
+{
+  "model": "emotiefflib",
+  "image": {"width": 638, "height": 582},
+  "face": {"x": 182, "y": 45, "width": 291, "height": 369, "score": 0.94},
+  "faces_found": 1,
+  "top": {"label": "happy", "probability": 0.76},
+  "predictions": [{"label": "happy", "probability": 0.76}, "..."],
+  "elapsed_ms": 58.7
+}
+```
+
+`face` is `null` when no face is found; the whole image is then analyzed.
+
+## Settings (environment variables)
+
+| variable           | default                                   |
+|--------------------|-------------------------------------------|
+| `DEFAULT_MODEL`    | `emotiefflib`                             |
+| `MODELS_DIR`       | `models_v6`                               |
+| `EXTRA_MODELS_DIR` | `web-app/models`                          |
+| `MAX_UPLOAD_MB`    | `10`                                      |
+| `CORS_ORIGINS`     | `http://localhost:5173,http://127.0.0.1:5173` |
+| `PRELOAD`          | `1` (load the default model at startup)   |
+| `VITE_API_URL`     | empty (frontend build: backend URL if on another host) |
